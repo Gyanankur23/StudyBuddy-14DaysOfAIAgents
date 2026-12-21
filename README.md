@@ -11,6 +11,11 @@ It combines LangChain chains, Pydantic-validated structured outputs, chat
 memory, a local Chroma knowledge base, grounded RAG over your own notes, and
 importable n8n workflows — including an agent backed by NVIDIA NIM and Qdrant.
 
+**Keywords:** AI agents, LangChain, RAG, retrieval-augmented generation,
+Streamlit, ChromaDB, vector embeddings, structured output, Pydantic, chat
+memory, NVIDIA NIM, Qdrant, n8n workflows, Gemini API, LLM applications,
+14 Days of AI Agents, Indian Data Club, Codebasics.
+
 ## Features
 
 | Mode | What it does |
@@ -86,6 +91,47 @@ Open <http://localhost:8501>. The first visit to **Ask my notes** builds the
 Chroma index automatically (~10 s for the bundled sample notes). Afterwards,
 adding or editing files in `data/` triggers a rebuild on the next query — no
 manual step required.
+
+## Packages
+
+All dependencies are pinned in `requirements.txt` and verified on
+**Python 3.14**:
+
+| Package | Purpose |
+|---------|---------|
+| `streamlit` | Web UI framework for the StudyBuddy app |
+| `langchain-core` | LCEL primitives: prompts, messages, output parsers, documents |
+| `langchain-google-genai` | `ChatGoogleGenerativeAI` — default Gemini provider |
+| `langchain-groq` | `ChatGroq` — optional Groq provider |
+| `langchain-ollama` | `ChatOllama` — optional local Ollama provider |
+| `langchain-text-splitters` | `RecursiveCharacterTextSplitter` for chunking |
+| `langchain-huggingface` | `HuggingFaceEmbeddings` wrapper |
+| `langchain-chroma` | Chroma vector-store integration |
+| `chromadb` | Embedded persistent vector database |
+| `sentence-transformers` | `all-MiniLM-L6-v2` local embedding model |
+| `torch` | Backend required by sentence-transformers |
+| `pypdf` | PDF text extraction for `loaders.py` |
+| `pydantic` | v2 schemas for structured LLM outputs |
+| `python-dotenv` | `.env` loading |
+
+## Deploy to Streamlit Community Cloud
+
+1. Push this repo to GitHub (already done).
+2. Go to <https://share.streamlit.io> and sign in with GitHub.
+3. Click **Create app** → select `Gyanankur23/StudyBuddy-14DaysOfAIAgents`,
+   branch `main`, main file `app.py`.
+4. In **Advanced settings**, add the secret:
+   `GOOGLE_API_KEY` = your Gemini key.
+5. Click **Deploy**. First deploy installs `requirements.txt` (~5–10 min).
+
+Notes for Cloud deploys:
+
+- The app writes `chroma_db/` at runtime. Community Cloud containers are
+  ephemeral — the index rebuilds on first **Ask my notes** use (~15 s for
+  the bundled notes). To persist it, you can later move to an external
+  vector store or accept the rebuild cost.
+- Only `data/` sample files ship in the repo; add your own notes by
+  committing them to `data/`.
 
 ## Project structure
 
