@@ -1,4 +1,4 @@
-# StudyBuddy
+# StudyBuddy:- 14 Days AI Agents Challenge with Indian Data Club and CodeBasics
 
 [![Python](https://img.shields.io/badge/python-3.14-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/UI-streamlit-red?logo=streamlit&logoColor=white)](https://streamlit.io/)
