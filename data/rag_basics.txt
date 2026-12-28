@@ -1,0 +1,33 @@
+RAG Basics - Study Notes
+=========================
+
+What RAG is
+-----------
+Retrieval-Augmented Generation grounds an LLM's answer in external documents
+retrieved at query time. The model generates conditioned on retrieved context,
+which reduces hallucination and lets the system answer questions about private
+or up-to-date data it was never trained on.
+
+The pipeline has two halves:
+  1. Ingestion: load documents, split them into chunks, embed each chunk, and
+     store the vectors in a vector database.
+  2. Query: embed the question, retrieve the top-k similar chunks, and stuff
+     them into the prompt as context.
+
+Chunking
+--------
+RecursiveCharacterTextSplitter splits on paragraph, line, sentence, and word
+boundaries, preserving as much semantic coherence as possible. Typical
+settings are chunk_size=1000 and chunk_overlap=200, so context is not lost at
+chunk boundaries.
+
+Retrieval
+---------
+Similarity search returns the k chunks with the highest cosine similarity to
+the query embedding. MMR (Maximal Marginal Relevance) trades some similarity
+for diversity, which helps when top chunks are near-duplicates.
+
+Evaluation tip
+--------------
+Always check that answers cite their sources. A RAG system that cannot point
+to the passage it used is probably hallucinating.

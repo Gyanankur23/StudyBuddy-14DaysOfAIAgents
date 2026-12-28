@@ -1,0 +1,24 @@
+Transformers & Retrieval-Augmented Generation - Study Notes
+=============================================================
+
+Self-attention
+--------------
+Each token attends to every other token in the sequence. Attention scores are
+computed as softmax(QK^T / sqrt(d_k)) V, where Q, K, V are learned projections
+of the input embeddings.
+
+Multi-head attention runs several attention operations in parallel so the model
+can attend to different representation subspaces at different positions.
+
+Positional encodings
+--------------------
+Transformers have no recurrence, so position information must be injected.
+Sinusoidal positional encodings add a fixed pattern of sines and cosines to
+the input embeddings. Modern variants (RoPE, ALiBi) bake position into the
+attention computation instead.
+
+Why transformers scale
+----------------------
+Self-attention is O(n^2) in sequence length, but unlike RNNs every position
+can be computed in parallel during training. That parallelism is why
+transformers dominate large language models.
